@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f5f5f7">
+<title>财富十年 · 互动式财富管理模拟</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css?v=66">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ================= 开始页 ================= -->
+  <section id="screen-start" class="screen active">
+    <header class="start-nav">
+      <div class="brand">
+        <span class="brand-mark">财</span>
+        <span class="brand-name">财富十年</span>
+      </div>
+      <div class="start-nav-meta">2018 — 2026 · 106 个月</div>
+    </header>
+
+    <main class="start-main">
+      <div class="start-intro">
+        <p class="start-kicker">互动式财富管理模拟</p>
+        <h1>财富十年</h1>
+        <p class="start-sub">拿 10 万块和一份工资，从 2018 年走到 2026 年。<br class="start-br">每个月做几个选择，十年后看结果。</p>
+        <div class="start-actions">
+          <button id="btn-start" class="btn btn-primary btn-lg">
+            <span>开始这十年</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="start-resume" id="start-resume"></div>
+      </div>
+
+      <div class="start-play">
+        <p class="start-play-title">怎么玩</p>
+        <ol class="start-steps">
+          <li>
+            <span>01</span>
+            <div><h3>先配 10 万</h3><p>留出应急活钱，再分稳钱和沪深300；默认 30/30/40，可全投但有风险提示。</p></div>
+          </li>
+          <li>
+            <span>02</span>
+            <div><h3>每月只做 3 件事</h3><p>先看新闻 → 决定工资结余怎么分 → 点「推进一个月」。不会调就用默认。</p></div>
+          </li>
+          <li>
+            <span>03</span>
+            <div><h3>十年后复盘</h3><p>看收益、回撤、钱从哪来，以及哪一步做错了。</p></div>
+          </li>
+        </ol>
+        <div class="start-accounts">
+          <span><i class="dot cash"></i>活钱</span>
+          <span><i class="dot stable"></i>稳钱</span>
+          <span><i class="dot fund"></i>长钱</span>
+          <span><i class="dot alt"></i>可选</span>
+        </div>
+      </div>
+    </main>
+
+    <section id="start-memory" class="start-memory" hidden>
+      <div class="memory-head">
+        <div><p class="memory-kicker">YOUR DECADE</p><h2>你的十年记录</h2></div>
+        <span class="memory-sub" id="memory-sub"></span>
+      </div>
+      <div id="start-memory-content"></div>
+    </section>
+
+    <section class="start-history" aria-label="2018 到 2025 年市场历史回顾">
+      <div class="history-head">
+        <div>
+          <p class="history-kicker">MARKET HISTORY</p>
+          <h2>这十年，市场不是一条直线</h2>
+        </div>
+        <span class="history-pill">2018—2025 真实行情</span>
+      </div>
+      <div class="history-grid">
+        <div class="history-chart-card">
+          <div class="history-legend">
+            <span><i class="history-dot hs300"></i>沪深300 <b id="history-hs300">—</b></span>
+            <span><i class="history-dot gold"></i>黄金 <b id="history-gold">—</b></span>
+            <span><i class="history-dot nasdaq"></i>纳指100 <b id="history-nasdaq">—</b></span>
+          </div>
+          <svg id="start-history-chart" viewBox="0 0 760 225" preserveAspectRatio="none" role="img" aria-label="沪深300、黄金和纳指从2018年到2025年的相对走势"></svg>
+          <div class="history-source">归一化到 2018.01 = 100 · 数据来自公开市场行情 · 2026 为模拟推演</div>
+        </div>
+        <aside class="history-timeline" aria-label="十年市场热点">
+          <p class="history-timeline-title">几个关键年份</p>
+          <div class="history-event"><span>2018</span><p>去杠杆、贸易摩擦，A股走弱</p></div>
+          <div class="history-event"><span>2019</span><p>科创板开市，半导体和核心资产走强</p></div>
+          <div class="history-event"><span>2020</span><p>疫情冲击后，黄金创历史新高</p></div>
+          <div class="history-event"><span>2021</span><p>新能源热潮，公募REITs起步</p></div>
+          <div class="history-event"><span>2022</span><p>全球加息，理财破净，能源走强</p></div>
+          <div class="history-event"><span>2023</span><p>AI浪潮，债牛与红利受关注</p></div>
+          <div class="history-event"><span>2024</span><p>黄金再创新高，9·24行情转折</p></div>
+          <div class="history-event"><span>2025</span><p>关税扰动，黄金与AI继续分化</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="start-foot">
+      <p>金融教育互动模拟 · 行情为近似还原 · 不构成投资建议</p>
+    </footer>
+  </section>
+
+  <!-- ================= 游戏页 ================= -->
+  <section id="screen-game" class="screen">
+    <header class="topbar">
+      <div class="topbar-month">
+        <div class="month-line">
+          <strong id="g-date">2018年1月</strong>
+          <span id="g-progress-label">第 1 / 106 个月</span>
+        </div>
+        <div class="progress-track" aria-hidden="true"><div id="g-progress" class="progress-fill"></div></div>
+        <div class="year-ticks" aria-hidden="true">
+          <span>2018</span><span>2020</span><span>2022</span><span>2024</span><span>2026</span>
+        </div>
+      </div>
+
+      <div class="topbar-worth">
+        <span class="worth-label">净资产</span>
+        <strong id="g-networth">¥100,000</strong>
+        <span id="g-delta" class="worth-delta">—</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btn-market-top" class="icon-btn" title="资产超市" aria-label="资产超市">
+          <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+        <button id="btn-rules" class="icon-btn" title="游戏规则" aria-label="游戏规则">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg>
+        </button>
+        <button id="btn-restart" class="icon-btn" title="重新开始" aria-label="重新开始">
+          <svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2.3 6.2M4 4v6h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="game-main">
+      <section class="stats-row">
+        <article class="stat-card">
+          <div class="stat-head"><span class="stat-dot cash"></span>活钱 · 随时用</div>
+          <p class="stat-value" id="stat-cash">¥0</p>
+          <p class="stat-sub" id="stat-cash-sub">货币基金 · 随时可取</p>
+        </article>
+        <article class="stat-card">
+          <div class="stat-head"><span class="stat-dot stable"></span>稳钱 · 3年内用</div>
+          <p class="stat-value" id="stat-stable">¥0</p>
+          <p class="stat-sub" id="stat-stable-sub">理财 / 定存 / 高收益</p>
+        </article>
+        <article class="stat-card">
+          <div class="stat-head"><span class="stat-dot fund"></span>长钱 · 10年不用</div>
+          <p class="stat-value" id="stat-fund">¥0</p>
+          <p class="stat-sub" id="stat-fund-sub">沪深300指数基金</p>
+        </article>
+        <article class="stat-card">
+          <div class="stat-head"><span class="stat-dot alt"></span>可选 · 想买再买</div>
+          <p class="stat-value" id="stat-alt">¥0</p>
+          <p class="stat-sub" id="stat-alt-sub">黄金 / 主题 / 海外 / 商品</p>
+        </article>
+      </section>
+
+      <div class="alloc-strip" id="alloc-strip">
+        <div class="alloc-strip-bar" id="alloc-strip-bar"></div>
+        <div class="alloc-strip-legend" id="alloc-strip-legend"></div>
+        <button id="btn-quick-alloc" class="alloc-detail-link alloc-quick-link">快速配置</button>
+      </div>
+
+      <section class="operation-console" aria-label="操作台">
+        <div class="op-console-top"><span class="op-console-title">操作台</span><em id="op-month-note">本月结余 —</em></div>
+        <div class="op-console-grid">
+          <div class="op-plan-block">
+            <span class="op-plan-label">每月计划</span>
+            <div class="op-plan-main"><b id="op-dca">¥2,500</b><span>10年定投</span></div>
+            <div class="op-plan-meta"><span id="op-split">50% 活钱 / 50% 稳钱</span><span id="op-return">再投资</span></div>
+          </div>
+          <div class="op-action-grid">
+            <button type="button" data-op="buy" class="op-buy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>买入</button>
+            <button type="button" data-op="sell" class="op-sell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>卖出</button>
+            <button type="button" data-op="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>调整定投</button>
+            <button type="button" data-op="transfer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14M15 5l3 3-3 3M20 16H6M9 13l-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>资金调配</button>
+          </div>
+          <div class="op-advance-slot">
+            <div class="advance-box">
+              <button id="btn-advance" class="btn btn-primary btn-block btn-advance">
+                <span id="advance-label">推进到 2018年2月</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button id="btn-fast" class="btn btn-ghost btn-block btn-fast">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l7 6-7 6M13 6l7 6-7 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                快进到下一件大事
+              </button>
+              <p class="advance-note">本月收支已入账。行情与事件将在推进后发生。</p>
+            </div>
+          </div>
+        </div>
+        <div class="op-asset-rail">
+          <span class="op-asset-title">资产与项目</span>
+            <div class="op-asset-item"><b>长钱</b><em id="op-fund-val">—</em><span class="op-change" id="op-fund-chg">—</span></div>
+            <div class="op-asset-item"><b>稳钱</b><em id="op-stable-val">—</em><span class="op-change" id="op-stable-chg">—</span></div>
+            <div class="op-asset-item"><b>可选</b><em id="op-alt-val">—</em><span class="op-change" id="op-alt-chg">—</span></div>
+            <div class="op-asset-item"><b>房产</b><em id="op-house-val">—</em></div>
+          <button type="button" class="op-holdings-link" data-trade="holdings">全部明细 →</button>
+        </div>
+      </section>
+
+      <div class="game-grid">
+        <section class="col-main">
+
+          <article class="card month-card">
+            <div class="card-head">
+              <div>
+                <p class="card-kicker" id="month-kicker">MONTH 01</p>
+                <h2 id="month-title">2018年1月</h2>
+              </div>
+              <div class="month-head-right">
+                <div class="market-chip"><span class="stat-dot index"></span>沪深300 <b id="stat-index">4,200</b> <em id="stat-index-sub">年初至今 —</em></div>
+                <span class="month-badge" id="month-badge">第 1 个月</span>
+              </div>
+            </div>
+
+            <div class="howto-strip">
+              <span class="howto-strip-label">每月只做 3 件事</span>
+              <div class="howto-strip-steps"><span><b>1</b> 留够活钱</span><i>→</i><span><b>2</b> 自动买长钱 / 买点想买的</span><i>→</i><span><b>3</b> 点下个月</span></div>
+              <button type="button" id="btn-howto" class="howto-strip-link">30 秒看懂 →</button>
+            </div>
+
+            <p class="month-section-label">本月事件</p>
+            <div class="news-list" id="news-list"></div>
+            <div class="month-tip" id="month-tip"></div>
+
+            <p class="month-section-label">本月收支</p>
+            <div class="month-flow" id="month-flow"></div>
+
+            <div class="market-unknown">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="1.2" opacity="0"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <span>你只能看到已经发生的事。<strong>本月行情，将在推进后揭晓。</strong></span>
+            </div>
+          </article>
+
+          <article class="card chart-card">
+            <div class="card-head compact">
+              <div>
+                <p class="card-kicker">ASSETS</p>
+                <h3>资产与投资轨迹</h3>
+              </div>
+              <div class="chart-head-right">
+                <div class="chart-legend">
+                  <span><i class="lg-line"></i>净资产</span>
+                  <span><i class="lg-invest"></i>投资资产</span>
+                  <span><i class="lg-area"></i>累计投入</span>
+                </div>
+                <button id="btn-invest" class="chart-link">投资详情 →</button>
+              </div>
+            </div>
+            <div class="chart-box">
+              <svg id="nw-chart" viewBox="0 0 760 250" preserveAspectRatio="none" role="img" aria-label="净资产走势图"></svg>
+              <div class="chart-tooltip" id="chart-tooltip"></div>
+            </div>
+            <div class="chart-meta">
+              <span id="chart-meta-left">起点 ¥100,000</span>
+              <span id="chart-meta-right">目标：让十年后的自己多一点选择</span>
+            </div>
+          </article>
+
+          <article class="card log-card">
+            <div class="card-head compact">
+              <div>
+                <p class="card-kicker">JOURNAL</p>
+                <h3>这十年，发生了什么</h3>
+              </div>
+              <span class="log-count" id="log-count">0 条记录</span>
+            </div>
+            <div class="log-list" id="log-list"></div>
+          </article>
+        </section>
+
+        <aside class="col-side">
+          <article class="card panel-card">
+            <!-- 计划 -->
+            <div class="panel-body active" id="tab-plan">
+              <div class="panel-section-head"><span class="panel-num">01</span><h3>每月计划</h3><em>自动分配</em></div>
+              <p class="panel-hint">每月先固定买入沪深300指数基金，剩下的结余再分活钱和稳钱。</p>
+              <button type="button" id="btn-plan-expand" class="plan-expand">大屏调整每月计划 →</button>
+              <div class="plan-summary">
+                <div><span>10年定投</span><b id="plan-summary-dca">¥2,500</b></div>
+                <div><span>剩余结余</span><b id="plan-summary-split">50% 活钱 / 50% 稳钱</b></div>
+                <div class="plan-summary-return"><span>赚到的钱</span><b id="plan-summary-return">再投资</b></div>
+              </div>
+
+              <div class="preset-row">
+                <button class="preset" data-preset="1000,55,45">保守</button>
+                <button class="preset" data-preset="2500,50,50">均衡</button>
+                <button class="preset" data-preset="4000,40,60">进取</button>
+              </div>
+
+              <div class="alloc-row dca-row" data-key="dca">
+                <div class="alloc-top">
+                  <span><i class="dot fund"></i>每月定投 · 沪深300</span>
+                  <span class="alloc-value"><b id="plan-dca-val">¥2,500</b> / 月</span>
+                </div>
+                <input type="range" id="plan-dca" min="0" max="6000" step="100" value="2500" aria-label="每月定投金额">
+              </div>
+
+              <div class="plan-sub-label">剩余结余</div>
+
+              <div class="alloc-row" data-key="cash">
+                <div class="alloc-top">
+                  <span><i class="dot cash"></i>活钱</span>
+                  <span class="alloc-value"><b id="plan-cash-pct">50</b>% · <em id="plan-cash-amt">¥0</em></span>
+                </div>
+                <input type="range" id="plan-cash" min="0" max="100" step="5" value="50" aria-label="剩余结余中活钱比例">
+              </div>
+
+              <div class="alloc-row" data-key="stable">
+                <div class="alloc-top">
+                  <span><i class="dot stable"></i>稳钱</span>
+                  <span class="alloc-value"><b id="plan-stable-pct">50</b>% · <em id="plan-stable-amt">¥0</em></span>
+                </div>
+                <input type="range" id="plan-stable" min="0" max="100" step="5" value="50" aria-label="剩余结余中稳钱比例">
+              </div>
+
+              <div class="takeprofit-row">
+                <div>
+                  <span>长钱止盈线</span>
+                  <em>触发时自动卖出一半</em>
+                </div>
+                <select id="plan-takeprofit">
+                  <option value="0">不设置</option>
+                  <option value="15">+15%</option>
+                  <option value="25">+25%</option>
+                  <option value="40">+40%</option>
+                </select>
+              </div>
+
+              <div class="stable-target">
+                <span>稳钱部分买入</span>
+                <div class="segmented" id="stable-target">
+                  <button data-target="wealth" class="active">银行理财</button>
+                  <button data-target="deposit">三年定存</button>
+                </div>
+              </div>
+
+              <div class="plan-foot">
+                <div>
+                  <span class="mini-label">本月预计结余</span>
+                  <strong id="plan-surplus">¥0</strong>
+                </div>
+                <button id="btn-save-plan" class="btn btn-dark btn-sm">保存计划</button>
+              </div>
+              <p class="fineprint">定投按固定金额从每月结余中扣，买入沪深300指数基金；止盈触发后 12 个月内不重复。定存/互联网存款提前支取会损失利息。</p>
+            </div>
+
+            <!-- 调配 -->
+            <div class="panel-body" id="tab-transfer">
+              <div class="panel-section-head"><span class="panel-num">02</span><h3>资金调配</h3><em>手动转账</em></div>
+              <p class="panel-hint">在账户之间调一笔钱。卖出基金会收取 0.5% 赎回费。</p>
+
+              <label class="field">
+                <span>从</span>
+                <select id="from-account">
+                  <option value="cash">活钱 · 货币基金</option>
+                  <option value="wealth">稳钱 · 银行理财</option>
+                  <option value="fund">长钱 · 沪深300</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>到</span>
+                <select id="to-account">
+                  <option value="fund">长钱 · 沪深300指数基金（申购费 0.15%）</option>
+                  <option value="wealth">稳钱 · 银行理财</option>
+                  <option value="deposit">稳钱 · 三年定存</option>
+                  <option value="onlineDeposit">稳钱 · 互联网存款（3年期，限时）</option>
+                  <option value="cash">活钱 · 货币基金</option>
+                </select>
+              </label>
+
+              <label class="field amount-field">
+                <span>金额</span>
+                <div class="amount-input">
+                  <span>¥</span>
+                  <input id="transfer-amount" type="number" inputmode="numeric" min="0" step="100" placeholder="0">
+                  <button type="button" id="btn-max" class="max-btn">全部</button>
+                </div>
+              </label>
+
+              <div class="quick-amounts">
+                <button data-amt="10000">1万</button>
+                <button data-amt="50000">5万</button>
+                <button data-amt="100000">10万</button>
+              </div>
+
+              <div class="transfer-preview" id="transfer-preview">填写金额后，这里会显示到账金额与费用。</div>
+
+              <button id="btn-transfer" class="btn btn-dark btn-block">确认调配</button>
+              <p class="fineprint">定存起存 1 万元，锁定 36 个月；活钱与理财可随时取用。</p>
+            </div>
+
+            <!-- 另类 -->
+            <div class="panel-body" id="tab-alt">
+              <div class="panel-section-head"><span class="panel-num">03</span><h3>资产超市</h3><em>黄金 · 白银 · 主题 · 海外 · 商品</em></div>
+              <p class="panel-hint">按资产类别和主题挑选；还没上市的产品会标注，不画假行情。它们可能放大收益，也可能放大亏损。</p>
+              <button type="button" id="btn-asset-market" class="asset-market-open">打开资产超市 · 18 个资产/主题 →</button>
+              <div class="alt-products" id="alt-products"></div>
+              <p class="fineprint">黄金/白银赎回费 0.5%；期货 5 倍杠杆，可能爆仓；大项目起投 5 万、锁定 36 个月，提前退出扣 5%。</p>
+            </div>
+
+            <!-- 持仓 -->
+            <div class="panel-body" id="tab-holdings">
+              <div class="panel-section-head"><span class="panel-num">资产</span><h3>资产与项目</h3><em>当前持仓</em></div>
+              <div class="holding-block" id="holding-fund"></div>
+              <div class="holding-block" id="holding-wealth"></div>
+              <div class="holding-block" id="holding-deposits"></div>
+              <div class="holding-block" id="holding-alt"></div>
+              <div class="holding-block" id="holding-p2p"></div>
+              <div class="holding-block" id="holding-house"></div>
+              <div class="holding-block" id="holding-life"></div>
+            </div>
+          </article>
+
+        </aside>
+      </div>
+    </main>
+
+    <div class="mobile-bar">
+      <div>
+        <span>净资产</span>
+        <strong id="m-networth">¥100,000</strong>
+      </div>
+      <div class="mobile-bar-actions">
+        <button id="btn-fast-mobile" class="btn btn-ghost btn-sm">快进</button>
+        <button id="btn-advance-mobile" class="btn btn-primary btn-sm">推进一个月</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 报告页 ================= -->
+  <section id="screen-report" class="screen">
+    <div id="report-content"></div>
+  </section>
+
+</div>
+
+<div id="modal-root"></div>
+<div id="toast-root" aria-live="polite"></div>
+
+<script src="assets/market-data.js?v=66"></script>
+<script src="assets/data.js?v=66"></script>
+<script src="assets/game.js?v=66"></script>
+</body>
+</html>
